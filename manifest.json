@@ -1,0 +1,10 @@
+{
+  "Id": "presents.TeasePlay",
+  "Name": "挑逗玩闹",
+  "Description": "人设通用：12 语种 / 8 情绪 / 5 档，中性吐槽为默认词包，雌小鬼与猫娘为可选词包；情境识别、防重复、混合语言、定时与主动搭话联动、可视化面板与安全收住。",
+  "Version": "5.0.0",
+  "Dependencies": {
+    "Alife.Function.FunctionCaller": ""
+  },
+  "Environments": {}
+}

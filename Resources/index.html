@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>挑逗玩闹 · 控制台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-text">
+        <h1>挑逗玩闹</h1>
+        <p>人设通用 · 12 语种 · 8 情绪 · 5 档 · 可审计静态台词库</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="status" class="pill"><i></i>连接中</span>
+      <button id="openPanel" class="btn ghost small">独立窗口</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="studio" role="tab">台词工坊</button>
+    <button class="tab-btn" data-tab="auto" role="tab">自动调度</button>
+    <button class="tab-btn" data-tab="library" role="tab">词库洞察</button>
+    <span class="tabs-hint" id="version">—</span>
+  </nav>
+
+  <main>
+    <section class="tab-page active" id="page-studio">
+      <div class="workspace">
+        <div class="panel controls">
+          <div class="panel-head"><h2>台词参数</h2><span class="subtle">改动会自动预览</span></div>
+
+          <div class="field">
+            <label>词库风格</label>
+            <div class="segmented" id="packs">
+              <button data-value="banter" class="active">通用吐槽</button>
+              <button data-value="zako">雌小鬼</button>
+              <button data-value="gentle">温柔</button>
+              <button data-value="all">全部</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>人设模式</label>
+            <div class="segmented compact" id="personas">
+              <button data-value="neutral" class="active">通用</button>
+              <button data-value="catgirl">猫娘</button>
+            </div>
+            <div class="input-row">
+              <input id="personaLabel" class="text" placeholder="角色自称（留空＝按自身人设）" maxlength="24">
+              <input id="masterLabel" class="text" placeholder="称呼对方，默认「对方」" maxlength="24">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>语言</label>
+            <div class="chips" id="langs"></div>
+          </div>
+
+          <div class="field">
+            <label>情绪</label>
+            <div class="chips" id="moods"></div>
+          </div>
+
+          <div class="dual">
+            <div class="slider-field">
+              <div class="slider-label"><span>强度档位</span><b id="levelText">2</b></div>
+              <input type="range" id="level" min="1" max="5" step="1" value="2">
+              <div class="ticks"><span>轻</span><span>标准</span><span>欠揍</span><span>毒舌</span><span>极限</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label"><span>输出强度</span><b id="strengthText">100%</b></div>
+              <input type="range" id="strength" min="0" max="100" step="5" value="100">
+              <div class="ticks"><span>平淡</span><span>适中</span><span>拉满</span></div>
+            </div>
+          </div>
+
+          <div class="field inline">
+            <label>每次句数</label>
+            <input type="number" id="count" min="1" max="1000" value="1" class="num">
+            <label class="toggle"><input type="checkbox" id="multi"><span></span>多句</label>
+            <button id="applyCount" class="btn minor">应用</button>
+          </div>
+        </div>
+
+        <div class="panel stage">
+          <div class="stage-head">
+            <div><span class="eyebrow">当前预览</span><h2 id="stageTitle">先挑一组参数</h2></div>
+            <button id="refresh" class="icon-btn" title="换一句">↻</button>
+          </div>
+          <div class="quote" id="preview">
+            <p class="placeholder">点「换一句」或调整左侧参数，台词会出现在这里。</p>
+          </div>
+          <div class="quote-meta" id="quoteMeta"></div>
+          <div class="stage-actions">
+            <button id="previewBtn" class="btn primary">换一句预览</button>
+            <button id="pickBtn" class="btn">取一句（消耗）</button>
+            <button id="copyBtn" class="btn ghost">复制提示词</button>
+            <button id="stopBtn" class="btn danger">收住</button>
+          </div>
+          <pre id="prompt" class="prompt" hidden></pre>
+          <div class="recent-strip">
+            <span class="eyebrow">最近使用</span>
+            <div id="recentStrip" class="chips small-chips"><span class="empty">暂无</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-page" id="page-auto">
+      <div class="panel wide">
+        <div class="panel-head"><h2>自动嘲讽与主动搭话</h2><span class="subtle">默认关闭，随时可收住</span></div>
+        <div class="setting-row">
+          <div><strong>定时自动嘲讽</strong><p>开启后仍受间隔、次数上限、免打扰与宿主主动开关约束。</p></div>
+          <label class="toggle large"><input type="checkbox" id="auto"><span></span></label>
+        </div>
+        <div class="setting-grid">
+          <div class="field"><label>间隔（分钟）</label><input type="number" id="interval" min="0" max="180" value="0" class="num"><small>0 = 跟随宿主</small></div>
+          <div class="field"><label>投递方式</label><select id="delivery"><option value="join">融入宿主主动轮</option><option value="separate">单独发起一轮</option></select></div>
+          <div class="field"><label>免打扰时段</label><input type="text" id="quiet" class="text" value="23:00-08:00"></div>
+        </div>
+        <div class="host-card" id="host">宿主主动搭话状态加载中…</div>
+        <div class="btn-row">
+          <button id="applyAuto" class="btn primary">保存调度设置</button>
+          <button id="tickBtn" class="btn">立即走一次自动链路</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-page" id="page-library">
+      <div class="panel wide">
+        <div class="panel-head"><h2>词库概览</h2><button id="reload" class="btn minor">重载台词库</button></div>
+        <div class="stats" id="stats"></div>
+        <details class="fold" open><summary>语言 × 情绪覆盖</summary><div id="heat" class="heat"></div></details>
+        <details class="fold"><summary>浏览台词</summary>
+          <div class="filter-row">
+            <input id="libLang" class="text" placeholder="语言，如 ja">
+            <input id="libMood" class="text" placeholder="情绪，如 clumsy">
+            <input id="libPack" class="text" placeholder="词包，如 banter">
+            <button id="libSearch" class="btn minor">筛选</button>
+            <button id="libMore" class="btn ghost">加载更多</button>
+          </div>
+          <div id="library" class="library"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="foot">—</span>
+    <span class="shortcut">提示：切换参数会自动刷新预览</span>
+  </footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
